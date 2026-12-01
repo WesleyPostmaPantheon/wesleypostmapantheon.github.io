@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Handtekening</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="taskpane.js" defer></script>
+  <style>
+    :root { --accent: #006ea7; --line: #e1e1e1; --text: #242424; --muted: #616161; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--text); }
+    h1 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; }
+    .choices button { padding: 6px 8px; border: 1px solid var(--line); background: #fff; border-radius: 4px; cursor: pointer; font: inherit; }
+    .choices button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    #variant-note { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+    #preview { border: 1px solid var(--line); border-radius: 6px; padding: 14px; min-height: 120px; background: #fff; overflow-x: auto; }
+    .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .actions button { padding: 8px 12px; border-radius: 4px; font: inherit; cursor: pointer; }
+    .primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .secondary { background: #fff; color: var(--text); border: 1px solid #c7c7c7; }
+    button:disabled { opacity: .55; cursor: default; }
+    .status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 1em; }
+    .status.ok { color: #107c10; }
+    .status.warn { color: #bc4b09; }
+    dl { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; }
+    dt { font-weight: 600; color: var(--text); }
+    dd { margin: 0; }
+    #errors-block { margin-top: 10px; font-size: 12px; color: #bc4b09; }
+    #errors-block ul { margin: 4px 0 0; padding-left: 18px; }
+    .hint { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Handtekening</h1>
+
+  <div class="choices">
+    <button type="button" data-choice="auto">Automatisch</button>
+    <button type="button" data-choice="intern">Intern</button>
+    <button type="button" data-choice="extern">Extern</button>
+    <button type="button" data-choice="vertrouwelijk">Vertrouwelijk</button>
+  </div>
+  <p id="variant-note"></p>
+  <div id="preview" aria-live="polite"></div>
+
+  <div class="actions">
+    <button type="button" id="apply" class="primary">Toepassen op dit bericht</button>
+    <button type="button" id="refresh" class="secondary">Gegevens en ontwerp vernieuwen</button>
+  </div>
+  <div id="status" class="status"></div>
+
+  <dl>
+    <dt>Gegevens</dt><dd id="info-profile">–</dd>
+    <dt>Ontwerp</dt><dd id="info-content">–</dd>
+  </dl>
+  <div id="errors-block" hidden>
+    <strong>Meldingen over het ontwerp</strong>
+    <ul id="info-errors"></ul>
+  </div>
+
+  <p class="hint">
+    Automatisch kiest de interne handtekening als alle ontvangers van Pantheon zijn en anders de externe.
+    Je naam, functie en nummers komen uit het adresboek. Klopt er iets niet? Vraag IT het aan te passen
+    en klik daarna op <strong>Gegevens en ontwerp vernieuwen</strong>.
+  </p>
+</body>
+</html>

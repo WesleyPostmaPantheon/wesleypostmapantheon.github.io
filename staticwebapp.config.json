@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "route": "/.well-known/microsoft-officeaddins-allowed.json",
+      "rewrite": "/well-known/microsoft-officeaddins-allowed.json",
+      "headers": {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*"
+      }
+    }
+  ],
+  "globalHeaders": {
+    "Cache-Control": "no-cache",
+    "X-Content-Type-Options": "nosniff"
+  },
+  "mimeTypes": {
+    ".json": "application/json"
+  }
+}
