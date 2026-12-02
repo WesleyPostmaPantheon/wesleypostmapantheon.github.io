@@ -15,6 +15,9 @@
     .choices button { padding: 6px 8px; border: 1px solid var(--line); background: #fff; border-radius: 4px; cursor: pointer; font: inherit; }
     .choices button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
     #variant-note { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+    .default-row { font-size: 13px; margin: 0 0 8px; display: flex; gap: 6px; align-items: center; }
+    #default-note { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+    .link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
     #preview { border: 1px solid var(--line); border-radius: 6px; padding: 14px; min-height: 120px; background: #fff; overflow-x: auto; }
     .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .actions button { padding: 8px 12px; border-radius: 4px; font: inherit; cursor: pointer; }
@@ -36,13 +39,15 @@
   <h1 id="title">Handtekening</h1>
 
   <div class="choices">
-    <button type="button" data-choice="auto">Automatisch</button>
+    <button type="button" data-choice="auto">Automatisch (intern/extern)</button>
     <button type="button" data-choice="intern">Intern</button>
     <button type="button" data-choice="extern">Extern</button>
     <button type="button" data-choice="vertrouwelijk">Vertrouwelijk</button>
   </div>
   <p id="variant-note"></p>
   <div id="preview" aria-live="polite"></div>
+  <label class="default-row"><input type="checkbox" id="make-default"> Als mijn standaard gebruiken</label>
+  <p id="default-note"><span id="default-text"></span> <button type="button" id="reset-default" class="link" hidden>Pantheon-standaard herstellen</button></p>
 
   <div class="actions">
     <button type="button" id="apply" class="primary">Toepassen op dit bericht</button>
@@ -60,7 +65,9 @@
   </div>
 
   <p class="hint">
-    Automatisch kiest de interne handtekening als alle ontvangers van Pantheon zijn en anders de externe.
+    Standaard krijgt elk bericht de vertrouwelijke handtekening. Kies hier een andere voor dit bericht, of vink
+    <strong>Als mijn standaard gebruiken</strong> aan om die voortaan te gebruiken. Automatisch kiest intern als
+    alle ontvangers van Pantheon zijn en anders extern.
     Je naam, functie en nummers komen uit het adresboek. Klopt er iets niet? Vraag IT het aan te passen
     en klik daarna op <strong>Gegevens en ontwerp vernieuwen</strong>.
   </p>
